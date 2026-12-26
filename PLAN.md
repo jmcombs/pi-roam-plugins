@@ -36,18 +36,19 @@ Release Please: `schemas/config.json` in <https://github.com/googleapis/release-
 
 ## Environment capabilities
 
-| Capability | Available here? | Note |
-|---|---|---|
-| `chromium` | local | Component tests need a browser. Playwright's headless shell is on this Mac at the path in the gate. Pi Roam 1.12.0 does not find it by itself, so the gate sets `CHROMIUM_BIN`. GitHub's Ubuntu runners have `/usr/bin/google-chrome`. |
-| `github-remote` | local | `gh` is signed in as `jmcombs`. The remote does not exist yet: the human approves "Before Phase 1" below first. |
-| `github-settings` | local | Reading a ruleset or a secret's name works with `gh`. The human sets them first ("Before Phase 2" below). |
-| `merged-main` | human | Release Please runs only on a push to `main`, and only the human may merge. |
+| Capability        | Available here? | Note                                                                                                                                                                                                                                   |
+| ----------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chromium`        | local           | Component tests need a browser. Playwright's headless shell is on this Mac at the path in the gate. Pi Roam 1.12.0 does not find it by itself, so the gate sets `CHROMIUM_BIN`. GitHub's Ubuntu runners have `/usr/bin/google-chrome`. |
+| `github-remote`   | local           | `gh` is signed in as `jmcombs`. The remote does not exist yet: the human approves "Before Phase 1" below first.                                                                                                                        |
+| `github-settings` | local           | Reading a ruleset or a secret's name works with `gh`. The human sets them first ("Before Phase 2" below).                                                                                                                              |
+| `merged-main`     | human           | Release Please runs only on a push to `main`, and only the human may merge.                                                                                                                                                            |
 
 ## Git & PR conventions
 
 - `git-hygiene` applies: one branch per phase, Conventional Commits, commit type equal to the branch prefix, nothing on `main` after the first commit, a GitHub Issue per phase and `Closes #<n>` in the PR body, no AI attribution anywhere.
 - One PR per phase, with green CI. Merges are human-gated. The merger ticks the checkboxes inside the approved phase PR.
 - Scope a commit to the package folder where one applies, for example `chore(template): …`.
+- PLAN.md is formatted by Biome like every other file. After ticking boxes or adding an Appendix E row, the merger runs `npm run format` before committing.
 
 **Before Phase 1: the human approves, once.** No phase can open a PR until the GitHub repository exists and `main` has a commit. This creates a public repository and makes the one direct commit to `main` that `git-hygiene` allows. It contains this file only:
 
@@ -76,11 +77,11 @@ gh repo edit jmcombs/pi-roam-plugins --add-topic pi-roam-plugin --delete-branch-
 
 ## Summary of phases
 
-| Phase | Scope | Entry | Branch type |
-|---|---|---|---|
-| 1 | Workspace, tooling, starter plugin, quality gate in CI | — | `chore` |
-| 2 | Release Please, npm publishing workflow, Dependabot | 1 | `chore` |
-| 3 | Contributor guides | 1, 2 | `docs` |
+| Phase | Scope                                                  | Entry | Branch type |
+| ----- | ------------------------------------------------------ | ----- | ----------- |
+| 1     | Workspace, tooling, starter plugin, quality gate in CI | —     | `chore`     |
+| 2     | Release Please, npm publishing workflow, Dependabot    | 1     | `chore`     |
+| 3     | Contributor guides                                     | 1, 2  | `docs`      |
 
 ## Phase 1 — Workspace, starter plugin and quality gate
 
@@ -205,18 +206,18 @@ Set up the npm workspace and its tooling, one starter plugin in `packages/templa
 
 ### Testing Gates
 
-| Criterion | Command | Expected |
-|---|---|---|
-| Clean install | `npm ci --ignore-scripts` | Exit 0 |
-| Quality gate | `npm run check` | Exit 0; prints `Tests  10 passed (10)`, `packages/template: no findings` and `found 0 vulnerabilities` |
-| Component tests on a real Pi Roam server; needs: `chromium` | `CHROMIUM_BIN="$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-mac-arm64/chrome-headless-shell" npm run test:page` | Exit 0; `pass 2`, `fail 0`, `skipped 0` |
-| The plugin check can fail | `(S="$(mktemp -d)" && trap 'rm -rf "$S"' EXIT && git clone -q . "$S/r" && cd "$S/r" && npm ci --ignore-scripts --silent && npm pkg set version=9.9.9 --workspace packages/template && npm run check:plugins)` | Exit 1; `version "9.9.9" is not plugin.json's 0.0.0` |
-| The npm package holds the plugin and no tests | `npm pack --dry-run --json --workspace packages/template` | `files` lists exactly `LICENSE`, `README.md`, `contract.ts`, `messages.ts`, `package.json`, `plugin.json`, `plugin.ts`, `server.ts`, `web.tsx` |
-| Explicit types | `./node_modules/.bin/biome lint --only=nursery/useExplicitType .` | Exit 0 |
-| A bad commit message is refused | `./node_modules/.bin/commitlint <<< 'bad message'` | Exit 1; `type may not be empty` |
-| Hooks are on in the working clone | `npm run prepare && grep -c 'gitleaks git --pre-commit' "$(git rev-parse --git-path hooks)/pre-commit"` | Exit 0; `1` |
-| Nothing left of the extension checks | `git grep -n -e 'oh-my-pi' -e 'pi-package' -e 'pi-coding-agent' -- . ':!PLAN.md' ':!package-lock.json'` | No output, exit 1 |
-| CI is green; needs: `github-remote` | `gh pr checks` | `Quality Gate (Node 26)`, `Commit Messages` and `Secrets` all `pass` |
+| Criterion                                                   | Command                                                                                                                                                                                                       | Expected                                                                                                                                       |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clean install                                               | `npm ci --ignore-scripts`                                                                                                                                                                                     | Exit 0                                                                                                                                         |
+| Quality gate                                                | `npm run check`                                                                                                                                                                                               | Exit 0; prints `Tests  10 passed (10)`, `packages/template: no findings` and `found 0 vulnerabilities`                                         |
+| Component tests on a real Pi Roam server; needs: `chromium` | `CHROMIUM_BIN="$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-mac-arm64/chrome-headless-shell" npm run test:page`                                                      | Exit 0; `pass 2`, `fail 0`, `skipped 0`                                                                                                        |
+| The plugin check can fail                                   | `(S="$(mktemp -d)" && trap 'rm -rf "$S"' EXIT && git clone -q . "$S/r" && cd "$S/r" && npm ci --ignore-scripts --silent && npm pkg set version=9.9.9 --workspace packages/template && npm run check:plugins)` | Exit 1; `version "9.9.9" is not plugin.json's 0.0.0`                                                                                           |
+| The npm package holds the plugin and no tests               | `npm pack --dry-run --json --workspace packages/template`                                                                                                                                                     | `files` lists exactly `LICENSE`, `README.md`, `contract.ts`, `messages.ts`, `package.json`, `plugin.json`, `plugin.ts`, `server.ts`, `web.tsx` |
+| Explicit types                                              | `./node_modules/.bin/biome lint --only=nursery/useExplicitType .`                                                                                                                                             | Exit 0                                                                                                                                         |
+| A bad commit message is refused                             | `./node_modules/.bin/commitlint <<< 'bad message'`                                                                                                                                                            | Exit 1; `type may not be empty`                                                                                                                |
+| Hooks are on in the working clone                           | `npm run prepare && grep -c 'gitleaks git --pre-commit' "$(git rev-parse --git-path hooks)/pre-commit"`                                                                                                       | Exit 0; `1`                                                                                                                                    |
+| Nothing left of the extension checks                        | `git grep -n -e 'oh-my-pi' -e 'pi-package' -e 'pi-coding-agent' -- . ':!PLAN.md' ':!package-lock.json'`                                                                                                       | No output, exit 1                                                                                                                              |
+| CI is green; needs: `github-remote`                         | `gh pr checks`                                                                                                                                                                                                | `Quality Gate (Node 26)`, `Commit Messages` and `Secrets` all `pass`                                                                           |
 
 ## Phase 2 — Releases and dependency updates
 
@@ -256,16 +257,16 @@ Add Release Please with one release per package, publishing to npm without a sto
 
 ### Testing Gates
 
-| Criterion | Command | Expected |
-|---|---|---|
-| Quality gate | `npm run check` | Exit 0; prints `Tests  15 passed (15)` |
-| Component tests still pass; needs: `chromium` | `CHROMIUM_BIN="$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-mac-arm64/chrome-headless-shell" npm run test:page` | Exit 0; `pass 2`, `fail 0`, `skipped 0` |
-| A public package that is not registered fails | `(S="$(mktemp -d)" && trap 'rm -rf "$S"' EXIT && git clone -q . "$S/r" && cd "$S/r" && npm ci --ignore-scripts --silent && npm pkg delete private --workspace packages/template && npm run check:plugins)` | Exit 1; one problem names `release-please-config.json packages/template`, one `.release-please-manifest.json packages/template` |
-| Nothing points at the other repository | `grep -rn -e 'pi-extensions' .github release-please-config.json` | No output, exit 1 |
-| `main` is protected; needs: `github-settings` | `gh api repos/jmcombs/pi-roam-plugins/rules/branches/main --jq '[.[].parameters.required_status_checks[]?.context]'` | `["Quality Gate (Node 26)","Commit Messages","Secrets"]` |
-| The release secrets exist; needs: `github-settings` | `gh secret list --repo jmcombs/pi-roam-plugins` | Lists `APP_CLIENT_ID` and `APP_PRIVATE_KEY` |
-| CI is green; needs: `github-remote` | `gh pr checks` | `Quality Gate (Node 26)`, `Commit Messages` and `Secrets` all `pass` |
-| Release Please runs on `main`; needs: `merged-main` | `gh run list --repo jmcombs/pi-roam-plugins --workflow release-please.yml --limit 1` | After the merge: `completed`, `success`, and no release PR, because no package is registered |
+| Criterion                                           | Command                                                                                                                                                                                                    | Expected                                                                                                                        |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Quality gate                                        | `npm run check`                                                                                                                                                                                            | Exit 0; prints `Tests  15 passed (15)`                                                                                          |
+| Component tests still pass; needs: `chromium`       | `CHROMIUM_BIN="$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-mac-arm64/chrome-headless-shell" npm run test:page`                                                   | Exit 0; `pass 2`, `fail 0`, `skipped 0`                                                                                         |
+| A public package that is not registered fails       | `(S="$(mktemp -d)" && trap 'rm -rf "$S"' EXIT && git clone -q . "$S/r" && cd "$S/r" && npm ci --ignore-scripts --silent && npm pkg delete private --workspace packages/template && npm run check:plugins)` | Exit 1; one problem names `release-please-config.json packages/template`, one `.release-please-manifest.json packages/template` |
+| Nothing points at the other repository              | `grep -rn -e 'pi-extensions' .github release-please-config.json`                                                                                                                                           | No output, exit 1                                                                                                               |
+| `main` is protected; needs: `github-settings`       | `gh api repos/jmcombs/pi-roam-plugins/rules/branches/main --jq '[.[].parameters.required_status_checks[]?.context]'`                                                                                       | `["Quality Gate (Node 26)","Commit Messages","Secrets"]`                                                                        |
+| The release secrets exist; needs: `github-settings` | `gh secret list --repo jmcombs/pi-roam-plugins`                                                                                                                                                            | Lists `APP_CLIENT_ID` and `APP_PRIVATE_KEY`                                                                                     |
+| CI is green; needs: `github-remote`                 | `gh pr checks`                                                                                                                                                                                             | `Quality Gate (Node 26)`, `Commit Messages` and `Secrets` all `pass`                                                            |
+| Release Please runs on `main`; needs: `merged-main` | `gh run list --repo jmcombs/pi-roam-plugins --workflow release-please.yml --limit 1`                                                                                                                       | After the merge: `completed`, `success`, and no release PR, because no package is registered                                    |
 
 ## Phase 3 — Contributor guides
 
@@ -300,32 +301,32 @@ Write the guides of `pi-extensions` for this repository: what holds here, and no
 
 ### Testing Gates
 
-| Criterion | Command | Expected |
-|---|---|---|
-| `TEMPLATE.md` works as written | `(S="$(mktemp -d)" && trap 'rm -rf "$S"' EXIT && git clone -q . "$S/r" && cd "$S/r" && npm ci --ignore-scripts --silent && bash -e <(awk '/^\140\140\140sh$/{p=1;next} /^\140/{p=0} p' TEMPLATE.md) && test -d packages/example && ./node_modules/.bin/pi-roam plugin check .)` | Exit 0; the last line ends with `no findings` |
-| Every relative link has a target | `node -e 'const fs=require("fs"),p=require("path");let n=0,bad=0;for(const f of ["README.md","CONTRIBUTING.md","TEMPLATE.md","VERSIONING.md","AGENTS.md","docs/ci.md"])for(const m of fs.readFileSync(f,"utf8").matchAll(/\]\((?!https?:)([^)#]+)/g)){n++;if(!fs.existsSync(p.join(p.dirname(f),m[1]))){bad++;console.log(f,m[1])}}console.log(n+" links, "+bad+" broken");process.exit(bad>0?1:0)'` | Exit 0; the last line ends with `0 broken` |
-| Nothing that holds only for extensions | `grep -nE -e 'oh-my-pi' -e 'pi-package' -e 'npx ' -e '_template' -e 'Node 2[24]' README.md CONTRIBUTING.md TEMPLATE.md VERSIONING.md AGENTS.md docs/ci.md` | No output, exit 1 |
-| The preset is named | `grep -n 'Layout preset: Monorepo' README.md` | One line |
-| Quality gate | `npm run check` | Exit 0 |
-| CI is green; needs: `github-remote` | `gh pr checks` | `Quality Gate (Node 26)`, `Commit Messages` and `Secrets` all `pass` |
+| Criterion                              | Command                                                                                                                                                                                                                                                                                                                                                                                              | Expected                                                             |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `TEMPLATE.md` works as written         | `(S="$(mktemp -d)" && trap 'rm -rf "$S"' EXIT && git clone -q . "$S/r" && cd "$S/r" && npm ci --ignore-scripts --silent && bash -e <(awk '/^\140\140\140sh$/{p=1;next} /^\140/{p=0} p' TEMPLATE.md) && test -d packages/example && ./node_modules/.bin/pi-roam plugin check .)`                                                                                                                      | Exit 0; the last line ends with `no findings`                        |
+| Every relative link has a target       | `node -e 'const fs=require("fs"),p=require("path");let n=0,bad=0;for(const f of ["README.md","CONTRIBUTING.md","TEMPLATE.md","VERSIONING.md","AGENTS.md","docs/ci.md"])for(const m of fs.readFileSync(f,"utf8").matchAll(/\]\((?!https?:)([^)#]+)/g)){n++;if(!fs.existsSync(p.join(p.dirname(f),m[1]))){bad++;console.log(f,m[1])}}console.log(n+" links, "+bad+" broken");process.exit(bad>0?1:0)'` | Exit 0; the last line ends with `0 broken`                           |
+| Nothing that holds only for extensions | `grep -nE -e 'oh-my-pi' -e 'pi-package' -e 'npx ' -e '_template' -e 'Node 2[24]' README.md CONTRIBUTING.md TEMPLATE.md VERSIONING.md AGENTS.md docs/ci.md`                                                                                                                                                                                                                                           | No output, exit 1                                                    |
+| The preset is named                    | `grep -n 'Layout preset: Monorepo' README.md`                                                                                                                                                                                                                                                                                                                                                        | One line                                                             |
+| Quality gate                           | `npm run check`                                                                                                                                                                                                                                                                                                                                                                                      | Exit 0                                                               |
+| CI is green; needs: `github-remote`    | `gh pr checks`                                                                                                                                                                                                                                                                                                                                                                                       | `Quality Gate (Node 26)`, `Commit Messages` and `Secrets` all `pass` |
 
 ## Appendix A — Asset/source map
 
 `PX` is `~/Projects/pi-extensions`. `PR` is `node_modules/@earendil-works/pi-roam`.
 
-| Phase | Source | Destination |
-|---|---|---|
-| 1 | `PX/.npmrc`, `PX/LICENSE` | `.npmrc`, `LICENSE`, `packages/template/LICENSE` |
-| 1 | `~/.pi/agent/skills/swift-standards/examples.md` | `.editorconfig` |
-| 1 | `~/.pi/agent/skills/typescript-standards/examples.md`, `PR/config/biome.plugin.json` | `biome.json` |
-| 1 | `PX/commitlint.config.js` | `.commitlintrc.json` |
-| 1 | `PX/.husky/`, `~/.pi/agent/skills/git-hygiene/examples.md` | `.githooks/` |
-| 1 | `PR/examples/hello/` | `packages/template/` |
-| 1 | `PX/packages/_template/package.json`, `PR/examples/hello/package.json` | `packages/template/package.json` |
-| 1 | `PX/scripts/sync-versions.mjs` | `scripts/check-plugins.ts` |
-| 1 | `PX/.github/workflows/ci.yml`, `PX/.github/CODEOWNERS` | the same paths |
-| 2 | `PX/release-please-config.json`, `PX/.github/workflows/release-please.yml`, `PX/.github/dependabot.yml`, `PX/.github/FUNDING.yml` | the same paths |
-| 3 | `PX/README.md`, `PX/CONTRIBUTING.md`, `PX/TEMPLATE.md`, `PX/VERSIONING.md`, `PX/AGENTS.md`, `PX/docs/ci.md` | the same paths |
+| Phase | Source                                                                                                                            | Destination                                      |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| 1     | `PX/.npmrc`, `PX/LICENSE`                                                                                                         | `.npmrc`, `LICENSE`, `packages/template/LICENSE` |
+| 1     | `~/.pi/agent/skills/swift-standards/examples.md`                                                                                  | `.editorconfig`                                  |
+| 1     | `~/.pi/agent/skills/typescript-standards/examples.md`, `PR/config/biome.plugin.json`                                              | `biome.json`                                     |
+| 1     | `PX/commitlint.config.js`                                                                                                         | `.commitlintrc.json`                             |
+| 1     | `PX/.husky/`, `~/.pi/agent/skills/git-hygiene/examples.md`                                                                        | `.githooks/`                                     |
+| 1     | `PR/examples/hello/`                                                                                                              | `packages/template/`                             |
+| 1     | `PX/packages/_template/package.json`, `PR/examples/hello/package.json`                                                            | `packages/template/package.json`                 |
+| 1     | `PX/scripts/sync-versions.mjs`                                                                                                    | `scripts/check-plugins.ts`                       |
+| 1     | `PX/.github/workflows/ci.yml`, `PX/.github/CODEOWNERS`                                                                            | the same paths                                   |
+| 2     | `PX/release-please-config.json`, `PX/.github/workflows/release-please.yml`, `PX/.github/dependabot.yml`, `PX/.github/FUNDING.yml` | the same paths                                   |
+| 3     | `PX/README.md`, `PX/CONTRIBUTING.md`, `PX/TEMPLATE.md`, `PX/VERSIONING.md`, `PX/AGENTS.md`, `PX/docs/ci.md`                       | the same paths                                   |
 
 ## Appendix C — Master TODO index
 
@@ -347,4 +348,4 @@ Write the guides of `pi-extensions` for this repository: what holds here, and no
 ## Appendix E — Deferred-gate ledger
 
 | Gate | Deferred at | Needs | Discharge by | Status |
-|---|---|---|---|---|
+| ---- | ----------- | ----- | ------------ | ------ |
