@@ -121,13 +121,13 @@ Set up the npm workspace and its tooling, one starter plugin in `packages/templa
 
 ### Actionable TODOs
 
-- [ ] `.gitignore`: the lines `node_modules/`, `.claude/`, `.pi/`, `/logs/*`, `!/logs/.gitkeep`, `.env`, `.env.*`, `!.env.example`, `.DS_Store`, `coverage/`, `*.tgz`, `*.log`.
-- [ ] `.nvmrc`: `26.15.1`.
-- [ ] `.npmrc`: a copy of `~/Projects/pi-extensions/.npmrc` (`engine-strict=true`, `fund=false`, `package-lock=true`).
-- [ ] `.editorconfig`: the house file, copied from `~/.pi/agent/skills/swift-standards/examples.md`, section "`.editorconfig`".
-- [ ] `LICENSE`: a copy of `~/Projects/pi-extensions/LICENSE`.
-- [ ] `README.md`: a title, one paragraph, and the line `Layout preset: Monorepo`. Phase 3 completes it.
-- [ ] `package.json`: `name` `pi-roam-plugins`, `private` true, `type` `module`, `license` `MIT`, `author` `Jeremy Combs`, `workspaces` `["packages/*"]`, `engines.node` `>=26.15.1`, and:
+- [x] `.gitignore`: the lines `node_modules/`, `.claude/`, `.pi/`, `/logs/*`, `!/logs/.gitkeep`, `.env`, `.env.*`, `!.env.example`, `.DS_Store`, `coverage/`, `*.tgz`, `*.log`.
+- [x] `.nvmrc`: `26.15.1`.
+- [x] `.npmrc`: a copy of `~/Projects/pi-extensions/.npmrc` (`engine-strict=true`, `fund=false`, `package-lock=true`).
+- [x] `.editorconfig`: the house file, copied from `~/.pi/agent/skills/swift-standards/examples.md`, section "`.editorconfig`".
+- [x] `LICENSE`: a copy of `~/Projects/pi-extensions/LICENSE`.
+- [x] `README.md`: a title, one paragraph, and the line `Layout preset: Monorepo`. Phase 3 completes it.
+- [x] `package.json`: `name` `pi-roam-plugins`, `private` true, `type` `module`, `license` `MIT`, `author` `Jeremy Combs`, `workspaces` `["packages/*"]`, `engines.node` `>=26.15.1`, and:
 
     ```json
     {
@@ -156,9 +156,9 @@ Set up the npm workspace and its tooling, one starter plugin in `packages/templa
     }
     ```
 
-- [ ] `package-lock.json`: written by `npm install --ignore-scripts`, committed.
-- [ ] `tsconfig.json`: `extends` `@earendil-works/pi-roam/tsconfig.plugin.json`; `include` `packages/*/*.ts`, `packages/*/*.tsx`, `packages/*/test`, `scripts`, `vitest.config.ts`.
-- [ ] `biome.json`:
+- [x] `package-lock.json`: written by `npm install --ignore-scripts`, committed.
+- [x] `tsconfig.json`: `extends` `@earendil-works/pi-roam/tsconfig.plugin.json`; `include` `packages/*/*.ts`, `packages/*/*.tsx`, `packages/*/test`, `scripts`, `vitest.config.ts`.
+- [x] `biome.json`:
 
     ```json
     {
@@ -182,24 +182,24 @@ Set up the npm workspace and its tooling, one starter plugin in `packages/templa
 
     `expand: always` is there because npm and Release Please write every list over several lines. Run `npm run format` once all files exist; it lays out this file and the others.
 
-- [ ] `vitest.config.ts`: `test.include` is `packages/*/test/**/*.test.ts` and `scripts/**/*.test.ts`.
-- [ ] `.commitlintrc.json`: `extends` `["@commitlint/config-conventional"]`; `rules` `"scope-enum": [0]` and `"header-max-length": [2, "always", 100]`. The rules of `pi-extensions`, as JSON because `repo-layout` allows no script file at the top.
-- [ ] `.githooks/pre-commit`: executable `sh`, `set -e`, then `gitleaks git --pre-commit --staged --redact --no-banner .`, then `./node_modules/.bin/biome check --staged --error-on-warnings --no-errors-on-unmatched`.
-- [ ] `.githooks/commit-msg`: executable `sh`, `exec ./node_modules/.bin/commitlint --edit "$1"`.
-- [ ] `packages/template/package.json`: `name` `@jmcombs/pi-roam-template`, `version` `0.0.0`, `private` true, `description` `A starter plugin: a counter with a view.`, `keywords` `["pi-roam-plugin"]`, `homepage` `https://github.com/jmcombs/pi-roam-plugins/tree/main/packages/template#readme`, `bugs.url` `https://github.com/jmcombs/pi-roam-plugins/issues`, `repository` (`type` `git`, `url` `git+https://github.com/jmcombs/pi-roam-plugins.git`, `directory` `packages/template`), `license` `MIT`, `author` `Jeremy Combs`, `type` `module`, `exports` `{"./contract": "./contract.ts"}`, `files` `["/*.ts", "/*.tsx", "plugin.json", "CHANGELOG.md"]`, `engines.node` `>=26.15.1`, `peerDependencies` `{"@earendil-works/pi-roam": "^1.12.0"}`, `devDependencies` `{"@earendil-works/pi-roam": "^1.12.0"}`.
-- [ ] `packages/template/plugin.json`: `$schema` `https://pi.dev/schemas/pi-roam-plugin.schema.json`, `name` `jmcombs.template`, `version` `0.0.0`, `title` `Template`, `description` as in `package.json`.
-- [ ] `packages/template/tsconfig.json`: `extends` `@earendil-works/pi-roam/tsconfig.plugin.json`; `include` `*.ts`, `*.tsx`, `test`.
-- [ ] `packages/template/README.md`: `# Template`, then the description as its paragraph.
-- [ ] `packages/template/LICENSE`: a copy of the root `LICENSE`.
-- [ ] `packages/template/plugin.ts`, `packages/template/contract.ts` and `packages/template/messages.ts`: copied from `node_modules/@earendil-works/pi-roam/examples/hello/`, with `acme.hello` changed to `jmcombs.template` and `helloPlugin` to `templatePlugin`.
-- [ ] `packages/template/server.ts`: copied and renamed the same way. For the explicit types rule, `implement` takes `({ thing, self }: Args)` with `type Args = ThingImplementArgs<typeof CounterKind.contract, IdOf<typeof CounterKind>>`, and `increment` takes `(ctx: Ctx<PiRoamPrincipal>)`. `ThingImplementArgs` comes from `@earendil-works/pi-roam/v1/server`; `Ctx`, `IdOf` and `PiRoamPrincipal` from `@earendil-works/pi-roam/v1`.
-- [ ] `packages/template/web.tsx`: copied and renamed the same way. `CounterScreen` returns `ReactNode`, a type import from `react`.
-- [ ] `packages/template/test/server.test.ts`: copied from `examples/hello/test/` and renamed. `afterEach`, `beforeEach` and `it` come from `vitest`. Each `!` becomes an `assert.ok` that the member is there (or, for a Viewer's `increment`, is not) before it is used.
-- [ ] `packages/template/test/counter-view.test.tsx`: copied from `examples/hello/test/` and renamed. It keeps `it` from `node:test`.
-- [ ] `scripts/check-plugins.ts`: exports `conventionProblems(slug, packageJson, pluginJson): string[]`, one problem for each of these that is wrong: npm name, plugin name, `license` `MIT`, `author` `Jeremy Combs`, `engines.node` `>=26.15.1`, `repository.directory`, keyword `pi-roam-plugin`. Run directly (`import.meta.main`), it goes through every folder of `packages/`, runs `node_modules/.bin/pi-roam plugin check <folder>`, adds the convention problems and a missing `LICENSE`, prints each problem, and exits 1 if there is any or if a plugin check failed. Warnings of `plugin check` are printed and do not fail: Release Please writes a package's first changelog heading without brackets, which it warns about.
-- [ ] `scripts/check-plugins.test.ts`: 8 Vitest cases for `conventionProblems`: a correct package has no problem, and each of the seven rules, broken alone, gives exactly one problem that names it.
-- [ ] `.github/CODEOWNERS`: `* @jmcombs`, with the comment of `pi-extensions` naming this repository.
-- [ ] `.github/workflows/ci.yml`: on `pull_request` to `main`, `permissions: contents: read`, `actions/checkout@v7` with `fetch-depth: 0`, `actions/setup-node@v7` with `node-version-file: .nvmrc` and `cache: npm`, installs with `npm ci --ignore-scripts`, and three jobs on `ubuntu-latest`:
+- [x] `vitest.config.ts`: `test.include` is `packages/*/test/**/*.test.ts` and `scripts/**/*.test.ts`.
+- [x] `.commitlintrc.json`: `extends` `["@commitlint/config-conventional"]`; `rules` `"scope-enum": [0]` and `"header-max-length": [2, "always", 100]`. The rules of `pi-extensions`, as JSON because `repo-layout` allows no script file at the top.
+- [x] `.githooks/pre-commit`: executable `sh`, `set -e`, then `gitleaks git --pre-commit --staged --redact --no-banner .`, then `./node_modules/.bin/biome check --staged --error-on-warnings --no-errors-on-unmatched`.
+- [x] `.githooks/commit-msg`: executable `sh`, `exec ./node_modules/.bin/commitlint --edit "$1"`.
+- [x] `packages/template/package.json`: `name` `@jmcombs/pi-roam-template`, `version` `0.0.0`, `private` true, `description` `A starter plugin: a counter with a view.`, `keywords` `["pi-roam-plugin"]`, `homepage` `https://github.com/jmcombs/pi-roam-plugins/tree/main/packages/template#readme`, `bugs.url` `https://github.com/jmcombs/pi-roam-plugins/issues`, `repository` (`type` `git`, `url` `git+https://github.com/jmcombs/pi-roam-plugins.git`, `directory` `packages/template`), `license` `MIT`, `author` `Jeremy Combs`, `type` `module`, `exports` `{"./contract": "./contract.ts"}`, `files` `["/*.ts", "/*.tsx", "plugin.json", "CHANGELOG.md"]`, `engines.node` `>=26.15.1`, `peerDependencies` `{"@earendil-works/pi-roam": "^1.12.0"}`, `devDependencies` `{"@earendil-works/pi-roam": "^1.12.0"}`.
+- [x] `packages/template/plugin.json`: `$schema` `https://pi.dev/schemas/pi-roam-plugin.schema.json`, `name` `jmcombs.template`, `version` `0.0.0`, `title` `Template`, `description` as in `package.json`.
+- [x] `packages/template/tsconfig.json`: `extends` `@earendil-works/pi-roam/tsconfig.plugin.json`; `include` `*.ts`, `*.tsx`, `test`.
+- [x] `packages/template/README.md`: `# Template`, then the description as its paragraph.
+- [x] `packages/template/LICENSE`: a copy of the root `LICENSE`.
+- [x] `packages/template/plugin.ts`, `packages/template/contract.ts` and `packages/template/messages.ts`: copied from `node_modules/@earendil-works/pi-roam/examples/hello/`, with `acme.hello` changed to `jmcombs.template` and `helloPlugin` to `templatePlugin`.
+- [x] `packages/template/server.ts`: copied and renamed the same way. For the explicit types rule, `implement` takes `({ thing, self }: Args)` with `type Args = ThingImplementArgs<typeof CounterKind.contract, IdOf<typeof CounterKind>>`, and `increment` takes `(ctx: Ctx<PiRoamPrincipal>)`. `ThingImplementArgs` comes from `@earendil-works/pi-roam/v1/server`; `Ctx`, `IdOf` and `PiRoamPrincipal` from `@earendil-works/pi-roam/v1`.
+- [x] `packages/template/web.tsx`: copied and renamed the same way. `CounterScreen` returns `ReactNode`, a type import from `react`.
+- [x] `packages/template/test/server.test.ts`: copied from `examples/hello/test/` and renamed. `afterEach`, `beforeEach` and `it` come from `vitest`. Each `!` becomes an `assert.ok` that the member is there (or, for a Viewer's `increment`, is not) before it is used.
+- [x] `packages/template/test/counter-view.test.tsx`: copied from `examples/hello/test/` and renamed. It keeps `it` from `node:test`.
+- [x] `scripts/check-plugins.ts`: exports `conventionProblems(slug, packageJson, pluginJson): string[]`, one problem for each of these that is wrong: npm name, plugin name, `license` `MIT`, `author` `Jeremy Combs`, `engines.node` `>=26.15.1`, `repository.directory`, keyword `pi-roam-plugin`. Run directly (`import.meta.main`), it goes through every folder of `packages/`, runs `node_modules/.bin/pi-roam plugin check <folder>`, adds the convention problems and a missing `LICENSE`, prints each problem, and exits 1 if there is any or if a plugin check failed. Warnings of `plugin check` are printed and do not fail: Release Please writes a package's first changelog heading without brackets, which it warns about.
+- [x] `scripts/check-plugins.test.ts`: 8 Vitest cases for `conventionProblems`: a correct package has no problem, and each of the seven rules, broken alone, gives exactly one problem that names it.
+- [x] `.github/CODEOWNERS`: `* @jmcombs`, with the comment of `pi-extensions` naming this repository.
+- [x] `.github/workflows/ci.yml`: on `pull_request` to `main`, `permissions: contents: read`, `actions/checkout@v7` with `fetch-depth: 0`, `actions/setup-node@v7` with `node-version-file: .nvmrc` and `cache: npm`, installs with `npm ci --ignore-scripts`, and three jobs on `ubuntu-latest`:
     - `Quality Gate (Node 26)`: `npm run check`, then `npm run test:page` with `CHROMIUM_BIN: /usr/bin/google-chrome`.
     - `Commit Messages`: `./node_modules/.bin/commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}`.
     - `Secrets`: no Node. It downloads `https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz`, checks its SHA-256 `551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb`, and runs `gitleaks git --no-banner --redact .`.
@@ -330,7 +330,7 @@ Write the guides of `pi-extensions` for this repository: what holds here, and no
 
 ## Appendix C — Master TODO index
 
-- [ ] Phase 1 — Workspace, starter plugin and quality gate
+- [x] Phase 1 — Workspace, starter plugin and quality gate
 - [ ] Phase 2 — Releases and dependency updates
 - [ ] Phase 3 — Contributor guides
 
