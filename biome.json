@@ -1,0 +1,39 @@
+{
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "formatter": {
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 100
+    },
+    "json": {
+        "formatter": {
+            "expand": "always"
+        }
+    },
+    "linter": {
+        "domains": {
+            "react": "recommended"
+        },
+        "rules": {
+            "preset": "recommended",
+            "correctness": {
+                "useExhaustiveDependencies": {
+                    "level": "error",
+                    "options": {
+                        "hooks": [
+                            {
+                                "name": "useMakeState",
+                                "closureIndex": 1,
+                                "dependenciesIndex": 2
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}
