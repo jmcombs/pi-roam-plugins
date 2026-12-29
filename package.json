@@ -22,7 +22,6 @@
         "typecheck": "tsc --noEmit",
         "test": "vitest run --no-cache --no-fsModuleCache",
         "test:page": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 --test-force-exit --test-concurrency=1 \"packages/**/*.test.tsx\"",
-        "deps": "npm install --ignore-scripts --install-strategy=shallow",
         "check:plugins": "node scripts/check-plugins.ts",
         "check:packed": "node --disable-warning=ExperimentalWarning scripts/check-packed.ts",
         "security:audit": "npm audit --omit=dev",

@@ -95,6 +95,7 @@ async function main(): Promise<number> {
     process.once("exit", () => rmSync(folder, { recursive: true, force: true }));
     process.once("SIGINT", () => process.exit(130));
     process.once("SIGTERM", () => process.exit(143));
+    process.once("SIGHUP", () => process.exit(129));
     // The test server makes its own folders in the temporary folder: here, so they go with it.
     process.env.TMPDIR = folder;
     const problems = await problemsIn(folder).catch((error: unknown) => [messageOf(error)]);
