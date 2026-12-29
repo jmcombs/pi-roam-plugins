@@ -4,6 +4,11 @@ on:
     pull_request:
         branches:
             - main
+        types:
+            - opened
+            - synchronize
+            - reopened
+            - edited
 
 permissions:
     contents: read
@@ -44,6 +49,10 @@ jobs:
               run: npm ci --ignore-scripts
             - name: Validate commit messages
               run: ./node_modules/.bin/commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
+            - name: Validate the pull request title
+              env:
+                  PR_TITLE: ${{ github.event.pull_request.title }}
+              run: ./node_modules/.bin/commitlint <<< "$PR_TITLE"
 
     secrets:
         name: Secrets

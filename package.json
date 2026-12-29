@@ -21,10 +21,11 @@
         "format": "biome check --write .",
         "typecheck": "tsc --noEmit",
         "test": "vitest run --no-cache --no-fsModuleCache",
-        "test:page": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 --test-force-exit \"packages/*/test/**/*.test.tsx\"",
+        "test:page": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 --test-force-exit --test-concurrency=1 \"packages/**/*.test.tsx\"",
         "check:plugins": "node scripts/check-plugins.ts",
+        "check:packed": "node --disable-warning=ExperimentalWarning scripts/check-packed.ts",
         "security:audit": "npm audit --omit=dev",
-        "check": "npm run lint && npm run typecheck && npm run test && npm run check:plugins && npm run security:audit",
+        "check": "npm run lint && npm run typecheck && npm run test && npm run check:plugins && npm run check:packed && npm run security:audit",
         "prepare": "git config core.hooksPath .githooks"
     },
     "devDependencies": {
