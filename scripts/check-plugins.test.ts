@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { conventionProblems, type PackageFields, type PluginFields } from "./check-plugins.ts";
+import {
+    conventionProblems,
+    type PackageFields,
+    type PluginFields,
+    releaseProblems,
+} from "./check-plugins.ts";
 
 const slug = "template";
 
@@ -87,5 +92,44 @@ describe("conventionProblems", () => {
         );
         expect(problems).toHaveLength(1);
         expect(problems[0]).toContain("pi-roam-plugin");
+    });
+});
+
+describe("releaseProblems", () => {
+    const folder = "packages/notes";
+    const packages = { notes: { name: "@jmcombs/pi-roam-notes", version: "1.2.0" } };
+    const entry = {
+        "release-type": "node",
+        component: "notes",
+        "package-name": "@jmcombs/pi-roam-notes",
+        "changelog-path": "CHANGELOG.md",
+        "extra-files": [{ type: "json", path: "plugin.json", jsonpath: "$.version" }],
+    };
+
+    it("a registered package has no problem", () => {
+        expect(releaseProblems(packages, { [folder]: entry }, { [folder]: "1.2.0" })).toEqual([]);
+    });
+
+    it("a package with no config entry is one problem that names its path", () => {
+        const problems = releaseProblems(packages, {}, { [folder]: "1.2.0" });
+        expect(problems).toHaveLength(1);
+        expect(problems[0]).toContain(`release-please-config.json ${folder}`);
+    });
+
+    it("another manifest version is one problem that names its path", () => {
+        const problems = releaseProblems(packages, { [folder]: entry }, { [folder]: "1.1.0" });
+        expect(problems).toHaveLength(1);
+        expect(problems[0]).toContain(`.release-please-manifest.json ${folder}`);
+    });
+
+    it("a registered path with no package is one problem that names it", () => {
+        const problems = releaseProblems({}, { [folder]: entry }, { [folder]: "1.2.0" });
+        expect(problems).toHaveLength(1);
+        expect(problems[0]).toContain(`release-please-config.json ${folder}`);
+    });
+
+    it("a private package needs no entry", () => {
+        const template = { name: "@jmcombs/pi-roam-template", version: "0.0.0", private: true };
+        expect(releaseProblems({ template }, {}, {})).toEqual([]);
     });
 });

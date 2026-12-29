@@ -22,10 +22,11 @@
         "./contract": "./contract.ts"
     },
     "files": [
-        "/*.ts",
-        "/*.tsx",
-        "plugin.json",
-        "CHANGELOG.md"
+        "*",
+        "!**/.*",
+        "!test",
+        "!**/*.test.*",
+        "!tsconfig.json"
     ],
     "engines": {
         "node": ">=26.15.1"
