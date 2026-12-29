@@ -230,21 +230,21 @@ Add Release Please with one release per package, publishing to npm without a sto
 
 ### Actionable TODOs
 
-- [ ] `.npmrc`: deleted.
-- [ ] `package.json`: `test:page` takes `packages/**/*.test.tsx` and `--test-concurrency=1`; add `"check:packed": "node --disable-warning=ExperimentalWarning scripts/check-packed.ts"`; `check` runs `check:packed` after `check:plugins`.
-- [ ] `tsconfig.json` and `packages/template/tsconfig.json`: `include` becomes `["."]`.
-- [ ] `packages/template/package.json`: `files` becomes `["*", "!**/.*", "!test", "!**/*.test.*", "!tsconfig.json"]`.
-- [ ] `biome.json`: add `"nursery": { "useExplicitType": "error" }` to `linter.rules`.
-- [ ] `vitest.config.ts`: `include` becomes `packages/**/*.test.ts` and `scripts/**/*.test.ts`; `testTimeout` and `hookTimeout` are `120_000`, the limit Pi Roam's own scripts use.
-- [ ] `scripts/check-packed.ts`: in a temporary folder outside the repository, it packs every package of `packages/`, unpacks each into `plugins/<slug>`, and runs `npm install --omit=dev --legacy-peer-deps --ignore-scripts` there, as Pi Roam does. With `workerScripts` and `testServer` from `@earendil-works/pi-roam/v1/testing` it builds the worker parts, starts a server with all the plugins, and fetches `/` once, which builds the page parts. It prints one problem for each failed worker part, each entry of the server's `errors`, and a start that rejects, and exits 1 if there is any. It removes the folder on every path, also when SIGINT, SIGTERM or SIGHUP ends it.
-- [ ] `scripts/check-plugins.ts`: also exports `releaseProblems(packages, registered, versions): string[]`, where `packages` maps a slug to its `package.json`, `registered` is `packages` of the config, and `versions` is the manifest. A package that is not `private` must be registered under `packages/<slug>` with exactly `release-type` `node`, `component` `<slug>`, `package-name` its npm name, `changelog-path` `CHANGELOG.md` and `extra-files` `[{"type": "json", "path": "plugin.json", "jsonpath": "$.version"}]`, and its manifest version must equal its `package.json`'s. A registered path with no such package is a problem. The script prints these problems too and exits 1 on any.
-- [ ] `scripts/check-plugins.test.ts`: 5 more cases, for `releaseProblems`: a registered package has no problem; one with no config entry, one with another manifest version, and a registered path with no package each give one problem naming the path; a `private` package needs no entry.
-- [ ] `release-please-config.json`: the file of `pi-extensions` without `last-release-sha`, and with `"packages": {}`.
-- [ ] `.release-please-manifest.json`: `{}`.
-- [ ] `.github/workflows/release-please.yml`: the workflow of `pi-extensions` with `pi-roam-plugins` as the App token's repository, `@jmcombs/pi-roam-${{ matrix.package.name }}` in the publish job's name, `npm ci --ignore-scripts`, its comment pointing to `CONTRIBUTING.md`, "First publish", and indented with 4 spaces, as `.editorconfig` asks.
-- [ ] `.github/dependabot.yml`: the file of `pi-extensions` without the `ignore` block and its comments, the mention of `headroom-ai`, and both `labels` lists, which name labels this repository lacks, and indented with 4 spaces, as `.editorconfig` asks.
-- [ ] `.github/FUNDING.yml`: a copy of the one in `pi-extensions`.
-- [ ] `.github/workflows/ci.yml`: `on.pull_request` gets `types` `opened`, `synchronize`, `reopened` and `edited`. The `Commit Messages` job ends with the step `Validate the pull request title`: `env` `PR_TITLE: ${{ github.event.pull_request.title }}` and, on one line, `run: ./node_modules/.bin/commitlint <<< "$PR_TITLE"`. Once the PR is open and green, set its title to `Bad title`, wait for `Commit Messages` to fail, set the right title again and wait for green, with no push in between.
+- [x] `.npmrc`: deleted.
+- [x] `package.json`: `test:page` takes `packages/**/*.test.tsx` and `--test-concurrency=1`; add `"check:packed": "node --disable-warning=ExperimentalWarning scripts/check-packed.ts"`; `check` runs `check:packed` after `check:plugins`.
+- [x] `tsconfig.json` and `packages/template/tsconfig.json`: `include` becomes `["."]`.
+- [x] `packages/template/package.json`: `files` becomes `["*", "!**/.*", "!test", "!**/*.test.*", "!tsconfig.json"]`.
+- [x] `biome.json`: add `"nursery": { "useExplicitType": "error" }` to `linter.rules`.
+- [x] `vitest.config.ts`: `include` becomes `packages/**/*.test.ts` and `scripts/**/*.test.ts`; `testTimeout` and `hookTimeout` are `120_000`, the limit Pi Roam's own scripts use.
+- [x] `scripts/check-packed.ts`: in a temporary folder outside the repository, it packs every package of `packages/`, unpacks each into `plugins/<slug>`, and runs `npm install --omit=dev --legacy-peer-deps --ignore-scripts` there, as Pi Roam does. With `workerScripts` and `testServer` from `@earendil-works/pi-roam/v1/testing` it builds the worker parts, starts a server with all the plugins, and fetches `/` once, which builds the page parts. It prints one problem for each failed worker part, each entry of the server's `errors`, and a start that rejects, and exits 1 if there is any. It removes the folder on every path, also when SIGINT, SIGTERM or SIGHUP ends it.
+- [x] `scripts/check-plugins.ts`: also exports `releaseProblems(packages, registered, versions): string[]`, where `packages` maps a slug to its `package.json`, `registered` is `packages` of the config, and `versions` is the manifest. A package that is not `private` must be registered under `packages/<slug>` with exactly `release-type` `node`, `component` `<slug>`, `package-name` its npm name, `changelog-path` `CHANGELOG.md` and `extra-files` `[{"type": "json", "path": "plugin.json", "jsonpath": "$.version"}]`, and its manifest version must equal its `package.json`'s. A registered path with no such package is a problem. The script prints these problems too and exits 1 on any.
+- [x] `scripts/check-plugins.test.ts`: 5 more cases, for `releaseProblems`: a registered package has no problem; one with no config entry, one with another manifest version, and a registered path with no package each give one problem naming the path; a `private` package needs no entry.
+- [x] `release-please-config.json`: the file of `pi-extensions` without `last-release-sha`, and with `"packages": {}`.
+- [x] `.release-please-manifest.json`: `{}`.
+- [x] `.github/workflows/release-please.yml`: the workflow of `pi-extensions` with `pi-roam-plugins` as the App token's repository, `@jmcombs/pi-roam-${{ matrix.package.name }}` in the publish job's name, `npm ci --ignore-scripts`, its comment pointing to `CONTRIBUTING.md`, "First publish", and indented with 4 spaces, as `.editorconfig` asks.
+- [x] `.github/dependabot.yml`: the file of `pi-extensions` without the `ignore` block and its comments, the mention of `headroom-ai`, and both `labels` lists, which name labels this repository lacks, and indented with 4 spaces, as `.editorconfig` asks.
+- [x] `.github/FUNDING.yml`: a copy of the one in `pi-extensions`.
+- [x] `.github/workflows/ci.yml`: `on.pull_request` gets `types` `opened`, `synchronize`, `reopened` and `edited`. The `Commit Messages` job ends with the step `Validate the pull request title`: `env` `PR_TITLE: ${{ github.event.pull_request.title }}` and, on one line, `run: ./node_modules/.bin/commitlint <<< "$PR_TITLE"`. Once the PR is open and green, set its title to `Bad title`, wait for `Commit Messages` to fail, set the right title again and wait for green, with no push in between.
 
 ### Testing Gates
 
@@ -335,7 +335,7 @@ Write the guides of `pi-extensions` for this repository: what holds here, and no
 ## Appendix C — Master TODO index
 
 - [x] Phase 1 — Workspace, starter plugin and quality gate
-- [ ] Phase 2 — Releases, and what a real plugin needs
+- [x] Phase 2 — Releases, and what a real plugin needs
 - [ ] Phase 3 — Contributor guides
 
 ## Appendix D — Definition of Done
@@ -351,5 +351,6 @@ Write the guides of `pi-extensions` for this repository: what holds here, and no
 
 ## Appendix E — Deferred-gate ledger
 
-| Gate | Deferred at | Needs | Discharge by | Status |
-| ---- | ----------- | ----- | ------------ | ------ |
+| Gate                          | Deferred at | Needs       | Discharge by        | Status |
+| ----------------------------- | ----------- | ----------- | ------------------- | ------ |
+| Release Please runs on `main` | Phase 2     | merged-main | human (out-of-band) | OPEN   |
